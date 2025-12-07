@@ -82,7 +82,7 @@ require('blink-cmp').setup {
       list = {
         selection = {
           preselect = true,
-          auto_insert = true,
+          auto_insert = false,
         },
       },
     },
@@ -101,7 +101,7 @@ require('blink-cmp').setup {
       },
     },
     menu = {
-      min_width = 20,
+      min_width = 50,
       border = 'none',
       winhighlight = 'Normal:Normal,FloatBorder:FloatBorder,CursorLine:BlinkCmpMenuSelection,Search:None',
       draw = {
@@ -149,9 +149,17 @@ require('blink-cmp').setup {
       auto_show_delay_ms = 0,
       update_delay_ms = 50,
       window = {
-        max_width = math.min(80, vim.o.columns),
+        max_width = math.min(160, vim.o.columns),
         border = 'none',
       },
+      draw = function(opts)
+        if opts.item and opts.item.documentation and opts.item.documentation.value then
+          local out = require('pretty_hover.parser').parse(opts.item.documentation.value)
+          opts.item.documentation.value = out:string()
+        end
+
+        opts.default_implementation(opts)
+      end,
     },
   },
 }

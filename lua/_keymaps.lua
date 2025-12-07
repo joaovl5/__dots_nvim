@@ -16,8 +16,6 @@ end
 -- Clear highlights on search when pressing <Esc> in normal mode
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
-nmap('[p', '<Cmd>exe "put! " . v:register<CR>', 'Paste Above')
-nmap(']p', '<Cmd>exe "put "  . v:register<CR>', 'Paste Below')
 -- disable pasting in visual selection replacing original copied value
 vim.keymap.set('x', 'p', '"_dP')
 
@@ -72,9 +70,6 @@ nmap_leader('bs', new_scratch_buffer, 'Scratch Buffer')
 nmap_leader('bw', '<Cmd>lua MiniBufremove.wipeout()<CR>', 'Wipeout')
 
 -- e is for 'Explore' and 'Edit'
-local edit_plugin_file = function(filename)
-  return string.format('<Cmd>edit %s/plugin/%s<CR>', vim.fn.stdpath 'config', filename)
-end
 local explore_at_file = '<Cmd>lua MiniFiles.open(vim.api.nvim_buf_get_name(0))<CR>'
 local fuzzy_at_root = '<Cmd>lua require("fff").find_files()<CR>'
 local fuzzy_at_file = '<Cmd>lua require("fff").find_files_in_dir(vim.api.nvim_buf_get_name(0)<CR>'
@@ -99,7 +94,7 @@ _G.MiniFilesMappings = {
   trim_right = '>',
 }
 -- toggle hidden and other functions
-local show_dotfiles = true
+local show_dotfiles = false
 local filter_show = function(fs_entry)
   return true
 end
@@ -146,28 +141,15 @@ local pick_added_hunks_buf = '<Cmd>Pick git_hunks path="%" scope="staged"<CR>'
 nmap_leader('<leader>', fuzzy_at_root, 'Fuzzy')
 nmap_leader('.', fuzzy_at_file, 'Fuzzy (at file)')
 nmap_leader('/', '<Cmd>Pick grep_live<CR>', 'Grep live')
-nmap_leader('\\', '<Cmd>Telescope zoxide list<CR>', 'Grep live')
+nmap_leader('\\', '<Cmd>Telescope zoxide list<CR>', 'Zoxide live')
 
--- TODO: implement zoxide int.
-nmap_leader('f/', '<Cmd>Pick history scope="/"<CR>', '"/" history')
 nmap_leader('f:', '<Cmd>Pick history scope=":"<CR>', '":" history')
-nmap_leader('fa', '<Cmd>Pick git_hunks scope="staged"<CR>', 'Added hunks (all)')
-nmap_leader('fA', pick_added_hunks_buf, 'Added hunks (buf)')
 nmap_leader('fb', '<Cmd>Pick buffers<CR>', 'Buffers')
-nmap_leader('fc', '<Cmd>Pick git_commits<CR>', 'Commits (all)')
-nmap_leader('fC', '<Cmd>Pick git_commits path="%"<CR>', 'Commits (buf)')
 nmap_leader('fd', '<Cmd>Pick diagnostic scope="all"<CR>', 'Diagnostic workspace')
-nmap_leader('fD', '<Cmd>Pick diagnostic scope="current"<CR>', 'Diagnostic buffer')
-nmap_leader('fG', '<Cmd>Pick grep pattern="<cword>"<CR>', 'Grep current word')
 nmap_leader('fh', '<Cmd>Pick help<CR>', 'Help tags')
 nmap_leader('fH', '<Cmd>Pick hl_groups<CR>', 'Highlight groups')
-nmap_leader('fl', '<Cmd>Pick buf_lines scope="all"<CR>', 'Lines (all)')
-nmap_leader('fL', '<Cmd>Pick buf_lines scope="current"<CR>', 'Lines (buf)')
-nmap_leader('fm', '<Cmd>Pick git_hunks<CR>', 'Modified hunks (all)')
-nmap_leader('fM', '<Cmd>Pick git_hunks path="%"<CR>', 'Modified hunks (buf)')
 nmap_leader('fr', '<Cmd>Pick resume<CR>', 'Resume')
 nmap_leader('fs', '<Cmd>Pick lsp scope="workspace_symbol"<CR>', 'Symbols workspace')
-nmap_leader('fS', '<Cmd>Pick lsp scope="document_symbol"<CR>', 'Symbols document')
 
 -- g is for 'Git'
 nmap_leader('go', '<Cmd>lua MiniDiff.toggle_overlay()<CR>', 'Toggle overlay')
@@ -203,7 +185,6 @@ nmap_leader('mt', '<Cmd>lua MiniMap.toggle()<CR>', 'Toggle')
 
 -- o is for 'Other'. Common usage:
 -- - `<Leader>oz` - toggle between "zoomed" and regular view of current buffer
-nmap_leader('ot', '<Cmd>lua MiniTrailspace.trim()<CR>', 'Trim trailspace')
 nmap_leader('ot', '<cmd>SmartBackspaceToggle<CR>', 'Toggle Smart Backspace')
 nmap_leader('of', function()
   vim.b.filler_begone = not vim.b.filler_begone

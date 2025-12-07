@@ -7,6 +7,9 @@ require('conform').setup {
     eslint = {
       command = '/home/lav/.bun/bin/eslint',
     },
+    fnlfmt = {
+      command = 'fnlfmt',
+    },
   },
   formatters_by_ft = {
     python = { 'ruff_format' },
@@ -16,6 +19,7 @@ require('conform').setup {
     lua = { 'stylua' },
     rust = { 'rustfmt', lsp_format = 'fallback' },
     markdown = { 'prettierd' },
+    fennel = { 'fnlfmt' },
     -- javascript = { 'prettierd', 'prettier', stop_after_first = true },
   },
   format_on_save = {

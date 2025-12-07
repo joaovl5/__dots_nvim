@@ -18,6 +18,7 @@ now_or_later(function()
   --- language stuff
   require 'plugins.lsp.languages.markdown'
   require 'plugins.lsp.languages.lua'
+  require 'plugins.lsp.languages.fennel'
   require 'plugins.lsp.languages.typescript'
   require 'plugins.lsp.languages.python'
 end)

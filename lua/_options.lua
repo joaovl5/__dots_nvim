@@ -32,13 +32,13 @@ vim.cmd 'autocmd BufRead,BufNewFile *.hbs set filetype=html'
 --- [[UI]]
 vim.o.updatetime = 100
 vim.o.timeoutlen = 300
-vim.opt.background = 'dark'
+vim.o.background = 'dark'
 --- indentation/lines
 vim.o.colorcolumn = '+1' -- Draw column on the right of maximum width
 vim.o.number = true -- Show line numbers
 vim.o.relativenumber = true -- Relative line numbers
 vim.o.list = true -- Show helpful text indicators
-vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
+vim.o.listchars = 'tab:» ,trail:·,nbsp:␣'
 vim.o.fillchars = 'eob: ,fold:╌'
 -- vim.o.shortmess = 'CFOSWaco' -- Disable some built-in completion messages
 -- wrap
