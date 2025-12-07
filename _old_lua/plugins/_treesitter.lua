@@ -17,8 +17,6 @@ local languages = {
   'norg_meta',
 }
 
-local install_dir = vim.fn.stdpath 'data' .. '/site'
-
 function ts_update()
   vim.notify('Updating Treesitter', vim.log.levels.INFO)
   vim.cmd 'TSUpdate'
@@ -62,8 +60,4 @@ now(function()
     vim.treesitter.start(ev.buf)
   end
   _G.Config.new_autocmd('FileType', filetypes, ts_start, 'Start tree-sitter')
-
-  -- treesitter.setup {
-  --   install_dir = install_dir,
-  -- }
 end)

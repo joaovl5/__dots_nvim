@@ -6,6 +6,7 @@
              [:swapfile false]
              [:undofile true]
              [:shada "'100,<50,s10,:1000,/100,@100,h"]
+             [:termguicolors true]
              ; ## UI
              [:updatetime 50]
              [:timeoutlen 300]

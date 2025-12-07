@@ -4,7 +4,7 @@ local now_or_later = _G.Config.now_or_later
 now_or_later(function()
   add {
     source = 'nosduco/remote-sshfs.nvim',
-    dependencies = {
+    depends = {
       'nvim-telescope/telescope.nvim',
       'nvim-lua/plenary.nvim',
     },

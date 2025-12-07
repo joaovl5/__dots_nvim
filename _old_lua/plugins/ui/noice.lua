@@ -3,7 +3,7 @@ local add = MiniDeps.add
 -- noice ui
 add {
   source = 'folke/noice.nvim',
-  dependencies = {
+  depends = {
     'MunifTanjim/nui.nvim',
   },
 }

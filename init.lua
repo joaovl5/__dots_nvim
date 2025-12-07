@@ -58,5 +58,5 @@ end
 _G.Config.now_or_later = vim.fn.argc(-1) > 0 and MiniDeps.now or MiniDeps.later
 
 require 'options'
-require 'plugins.index'
 require 'keymaps'
+require 'plugins._index'

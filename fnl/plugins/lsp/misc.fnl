@@ -1,0 +1,11 @@
+(local {: now : add : later}
+       {:now MiniDeps.now :add MiniDeps.add :later MiniDeps.later})
+
+(import-macros {: do-req : let-req} :./lib/init-macros)
+
+(add :zeioth/garbage-day.nvim)
+(do-req :garbage-day :setup ;
+        ;; waits 15min before killing inactive lsp
+        {:grace_period (* 60 15)
+         ;; waits 1s to ressucitate lsp
+         :wakeup_delay :1})

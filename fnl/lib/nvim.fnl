@@ -7,4 +7,10 @@
   Ex: `(keymap [:n :i] ...)`"
   (vim.keymap.set mode lhs rhs (or opts {})))
 
-{: autocmd : map}
+; vim.api.nvim_buf_create_user_command
+(fn usercmd [bufnr name opts handle]
+  "Create a buffer-bound command
+  Ex: `(usercmd 0 :MyCmd {:desc :MyCmd} #(do-thing))`"
+  (vim.api.nvim_buf_create_user_command bufnr name handle opts))
+
+{: autocmd : map : usercmd}

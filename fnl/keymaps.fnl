@@ -1,6 +1,7 @@
 (import-macros {: do-req : let-req} :./lib/init-macros)
 
 (local n (require :lib/nvim))
+(require :plugins.whichkey)
 (local wk (require :which-key))
 
 (fn km [key opts what]
@@ -28,6 +29,9 @@
 (n.map [:n] :<C-u> :<C-u>zz)
 (n.map [:n] :n :nzzzv)
 (n.map [:n] :N :Nzzzv)
+; improve visual mode indents
+(n.map [:x] ">" :>gv {:noremap true})
+(n.map [:x] "<" :<gv {:noremap true})
 
 ; ## Motions
 ; leaps
@@ -39,6 +43,15 @@
 (n.map [:n :x :o] :b (fn [] (do-req :spider :motion :b)))
 
 ; # LEADER
+
+; ## Tabs 
+
+(wk.add [(km :<leader>q {:group :Tab})
+         (km :<leader>qc {:desc :Create} :<cmd>tabnew<CR>)
+         (km :<leader>ql {:desc :Next} :<cmd>tabnext<CR>)
+         (km :<leader>qh {:desc :Prev} :<cmd>tabprev<CR>)
+         (km :<leader>qd {:desc :Close} :<cmd>tabclose<CR>)])
+
 ; ## Window
 (wk.add [(km :<leader>w {:group :Window})
          (km :<leader>wr {:desc "Resize to default"}
@@ -122,6 +135,7 @@
 (wk.add [(km :<leader>o {:group :Other})
          (km :<leader>ob {:desc "Toggle Smartbackspace"}
              :<cmd>SmartBackspaceToggle<CR>)
+         (km :<leader>ot {:desc "Choose themes"} :<cmd>Themery<CR>)
          (km :<leader>of {:desc "Toggle filler_begone (buffer)"}
              (fn []
                (toggle_filler_begone vim.b)))
